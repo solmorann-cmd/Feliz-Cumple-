@@ -190,7 +190,7 @@ const MSG=[
  {t:"Agua y aceite",x:"Aunque seamos como el agua y el aceite, siempre nos complementamos."},
  {t:"Gracias",x:"Por las risas, por los consejos y por bancarme siempre. Pase lo que pase, siempre voy a estar con vos."}
 ];
-const FINAL={t:`¡Feliz Cumple, ${NAME}!`,x:"Que se te cumplan todos los deseos y que este año te abrace con todo lo lindo que te merecés. Te quiero un montón."};
+const FINAL={t:`¡Feliz Cumple, ${NAME}!`,x:"Que se te cumplan todos los deseos y que este año te abrace con todo lo lindo que te merecés. Te quiero un montón \"Santa Chini\"."};
 /* ======================== */
 const $=s=>document.querySelector(s),R=(a,b)=>a+Math.random()*(b-a);
 function pink(){let p='';for(let i=0;i<11;i++)p+=`<ellipse cx="0" cy="-58" rx="${R(20,26)}" ry="${R(46,56)}" transform="rotate(${i*360/11})" fill="url(#pg)" opacity=".93"/>`;
@@ -252,14 +252,15 @@ return{
 // ===== música: canción de YouTube (si no carga, queda la música original) =====
 (()=>{const VID='4SFM8Qd4A0g',VOL=75;const _m=A.music,_t=A.toggle,_d=A.duck,_h=A.hide,_s=A.show;
  let yt=null,want=false,dead=false,ok=false,muted=false,started=false;
- const fail=()=>{if(dead)return;dead=true;try{yt&&yt.stopVideo&&yt.stopVideo()}catch(e){}if(want&&!muted)_m()};
+ const fail=()=>{if(dead)return;dead=true;try{yt&&yt.stopVideo&&yt.stopVideo()}catch(e){}};
  const init=()=>{if(started)return;started=true;
   const box=document.createElement('div');box.style.cssText='position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:.01;overflow:hidden;pointer-events:none;z-index:-1';box.innerHTML='<div id="ytp"></div>';document.body.appendChild(box);
   window.onYouTubeIframeAPIReady=()=>{try{const v={playsinline:1,controls:0,disablekb:1,loop:1,playlist:VID,rel:0,modestbranding:1};if(/^https?:$/.test(location.protocol))v.origin=location.origin;
    yt=new YT.Player('ytp',{width:2,height:2,videoId:VID,playerVars:v,events:{onReady:()=>{yt.setVolume(VOL);if(want&&!dead){yt.playVideo()}},onStateChange:e=>{if(e.data===1){ok=true}if(e.data===0&&!dead)yt.playVideo()},onError:e=>{try{console.warn('YT error',e.data)}catch(_){}if(/debug/.test(location.search))alert('YT error '+e.data);fail()}}})}catch(e){fail()}};
   const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';sc.onerror=fail;document.head.appendChild(sc);
   };
- A.music=function(){want=true;if(dead){_m();return}init();try{if(yt&&yt.playVideo&&!dead){yt.unMute&&!muted&&yt.unMute();yt.setVolume(VOL);yt.playVideo()}}catch(e){}setTimeout(()=>{if(!ok&&!dead)fail()},7000)};
+ ['crack','chime','pop','blow','fanfare','soft','note','whistle','boom'].forEach(k=>{A[k]=()=>{}});
+ A.music=function(){want=true;if(dead)return;init();try{if(yt&&yt.playVideo&&!dead){yt.unMute&&!muted&&yt.unMute();yt.setVolume(VOL);yt.playVideo()}}catch(e){}setTimeout(()=>{if(!ok&&!dead)fail()},7000)};
  init();
  A.toggle=function(){const m=_t();muted=m;try{if(yt&&yt.mute){m?yt.mute():yt.unMute()}}catch(e){}return m};
  A.duck=function(v){_d(v);try{if(yt&&yt.setVolume&&ok)yt.setVolume(Math.round(VOL*Math.max(.15,v)))}catch(e){}};
@@ -292,7 +293,7 @@ seal.onclick=()=>{if(broken)return;broken=true;A.init();A.music();A.crack();askM
 document.querySelectorAll('.fl').forEach(f=>f.onclick=()=>{
  if(!broken)return nudge();const i=+f.dataset.i,m=MSG[i],b=f.getBoundingClientRect(),x=b.left+b.width/2,y=b.top+b.height/2;
  pc.style.setProperty('--dx',(x-innerWidth/2)+'px');pc.style.setProperty('--dy',(y-innerHeight/2)+'px');
- ph($('#mph'),i,m.t);$('#mt').textContent=m.t;$('#mx').textContent=m.x;pc.classList.toggle('long',m.x.length>170);
+ ph($('#mph'),i,m.t);$('#mt').textContent=m.t;$('#mt').style.display=i<3?'none':'';$('#mx').textContent=m.x;pc.classList.toggle('long',m.x.length>170);
  modal.classList.add('on');A.chime(i);burst(x,y,45);opened.add(i);f.classList.add('done');f.classList.remove('ready');
  document.querySelectorAll('#prog span').forEach((s,k)=>s.classList.toggle('on',k<opened.size))});
 function closeCard(){if(!modal.classList.contains('on'))return;A.pop();modal.classList.remove('on');
